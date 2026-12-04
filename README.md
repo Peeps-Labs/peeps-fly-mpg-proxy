@@ -24,7 +24,7 @@ Trigger.dev's **Development** environment runs on developer laptops and uses loc
 
 - `fly.dev.toml` / `fly.rc.toml` / `fly.prod.toml` — per-env Fly app configs.
 - `Dockerfile.dev` / `Dockerfile.rc` / `Dockerfile.prod` — per-env Dockerfiles. They differ only in which `ip-whitelist.*.txt` file is `COPY`'d into the image. The whitelist is baked at build time, so deploys are how you change it.
-- `ip-whitelist.dev.txt` / `ip-whitelist.rc.txt` / `ip-whitelist.prod.txt` — HAProxy ACL source files. Currently all three contain the Trigger.dev us-east-1 static egress CIDR (`5.60.65.64/26`).
+- `ip-whitelist.dev.txt` / `ip-whitelist.rc.txt` / `ip-whitelist.prod.txt` — HAProxy ACL source files. Currently all three contain the Trigger.dev static egress CIDRs for us-east-1 (`5.60.65.64/26`) and us-west-2 (`3.42.133.0/26`). Add a region's CIDR here and deploy all three apps **before** switching the Trigger.dev project's default region to it: the region setting applies to every environment, and a run from a region not listed is rejected and hangs until its `maxDuration`.
 - `haproxy.cfg` — unchanged from upstream. Routes proxy `:5432` → `direct.$CLUSTER_ID.flympg.net` (direct, prepared-statement-safe) and proxy `:6432` → `pgbouncer.$CLUSTER_ID.flympg.net:5432` (pooler).
 
 ### Deploying
